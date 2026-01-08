@@ -14,17 +14,7 @@ kiwipiepy>=0.18.0
 # Search and retrieval
 rank-bm25>=0.2.2
 
-# Data models
-pydantic>=2.0.0
-
-# HTTP requests
-requests>=2.31.0
-
-# Jupyter environment
-jupyter>=1.0.0
-notebook>=7.0.0
-ipykernel>=6.25.0
-ipython>=8.14.0
-
-# Visualization
-matplotlib>=3.7.0
+# Jupyter
+jupyter
+notebook
+ipykernel

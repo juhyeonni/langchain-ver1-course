@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   jupyter:
@@ -9,8 +9,7 @@ services:
     ports:
       - "8888:8888"
     volumes:
-      - .:/workspace
-      - jupyter_data:/root/.local
+      - .:/workspace:cached
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
@@ -18,16 +17,12 @@ services:
       - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-langchain-course}
     working_dir: /workspace
     restart: unless-stopped
-    command: >
-      jupyter notebook
-      --ip=0.0.0.0
-      --port=8888
-      --no-browser
-      --allow-root
-      --NotebookApp.token=''
-      --NotebookApp.password=''
-      --NotebookApp.allow_origin='*'
-      --NotebookApp.base_url=/
-
-volumes:
-  jupyter_data:
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 4G
+        reservations:
+          cpus: "2"
+          memory: 2G
+    shm_size: "2gb"
